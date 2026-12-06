@@ -26,7 +26,7 @@ export default function ImportModal({ terbuka, onTutup, dataset, onSimpan, onRes
       setPratinjau(hasil)
     } catch (err) {
       setPratinjau(null)
-      const pesan = err?.message || 'Gagal membaca file. Pastikan format Excel/CSV sesuai.'
+      const pesan = err?.message || 'Gagal membaca file. Pastikan formatnya Excel, CSV, atau JSON yang sesuai.'
       setGalat(pesan)
       toast('File tidak bisa dibaca', 'galat', pesan)
     } finally {
@@ -61,7 +61,7 @@ export default function ImportModal({ terbuka, onTutup, dataset, onSimpan, onRes
       footer={pratinjau ? (
         <>
           <button type="button" className="btn" onClick={() => setPratinjau(null)}>Batal</button>
-          <button type="button" className="btn primer" onClick={konfirmasiImport}>Terapkan ke dashboard</button>
+          <button type="button" className="btn primer" onClick={konfirmasiImport}>Impor data</button>
         </>
       ) : (
         <button type="button" className="btn" onClick={onTutup}>Tutup</button>
@@ -76,16 +76,16 @@ export default function ImportModal({ terbuka, onTutup, dataset, onSimpan, onRes
         <div>
           <button type="button" className="btn kecil" onClick={unduh}><Icon nama="unduh" ukuran={15} />Unduh Excel</button>
           {dataset.kustom && (
-            <button type="button" className="btn kecil bahaya" onClick={() => { onReset(); setPratinjau(null); toast('Data dikembalikan ke bawaan') }}>
-              <Icon nama="reset" ukuran={15} />Reset ke bawaan
+            <button type="button" className="btn kecil bahaya" onClick={() => { onReset(); setPratinjau(null); toast('Data dikembalikan ke data awal') }}>
+              <Icon nama="reset" ukuran={15} />Kembalikan data awal
             </button>
           )}
         </div>
       </div>
 
       <div style={{ display: 'grid', gap: 8 }}>
-        <span className="bantu" style={{ fontWeight: 600 }}>Cara menerapkan file</span>
-        <Segmen label="Mode import" nilai={mode} onChange={setMode} opsi={[['replace', 'Ganti semua data'], ['append', 'Gabungkan dengan data ada']]} />
+        <span className="bantu" style={{ fontWeight: 600 }}>Cara memakai file</span>
+        <Segmen label="Mode import" nilai={mode} onChange={setMode} opsi={[['replace', 'Ganti semua data'], ['append', 'Gabungkan dengan data yang ada']]} />
       </div>
 
       <input ref={inputRef} type="file" accept=".xlsx,.xls,.csv,.json" hidden onChange={(e) => { tanganiFile(e.target.files?.[0]); e.target.value = '' }} />
@@ -99,7 +99,7 @@ export default function ImportModal({ terbuka, onTutup, dataset, onSimpan, onRes
       >
         <Icon nama="unggah" ukuran={22} />
         <b>{sedangBaca ? 'Membaca file...' : 'Pilih file atau tarik ke sini'}</b>
-        <small>Kolom yang dikenali: Tanggal, Kategori, Tipe Transaksi, Metode Bayar, Keterangan, Nominal, Catatan. Format lama juga didukung.</small>
+        <small>Kolom yang dibaca: Tanggal, Kategori, Tipe Transaksi (Masuk/Keluar), Metode Bayar, Keterangan, Nominal, Catatan. File Excel, CSV, atau JSON lama juga bisa.</small>
       </button>
 
       {galat && <p className="pesan galat" role="alert"><Icon nama="waspada" ukuran={16} /><span>{galat}</span></p>}
@@ -114,7 +114,7 @@ export default function ImportModal({ terbuka, onTutup, dataset, onSimpan, onRes
             <div><dt>Rentang tanggal</dt><dd>{tgl(pratinjau.tx[0].tgl)} – {tgl(pratinjau.tx[pratinjau.tx.length - 1].tgl)}</dd></div>
             <div><dt>Total pemasukan</dt><dd className="pos">+{rp(totalMasukBaru)}</dd></div>
             <div><dt>Total pengeluaran</dt><dd className="neg">-{rp(totalKeluarBaru)}</dd></div>
-            <div><dt>Tabungan terdeteksi</dt><dd className="ungu">{rp(totalTabBaru)}</dd></div>
+            <div><dt>Total tabungan</dt><dd className="ungu">{rp(totalTabBaru)}</dd></div>
           </dl>
         </div>
       )}

@@ -31,8 +31,8 @@ export default function TambahTransaksiModal({ terbuka, onTutup, onTambah, defau
     e.preventDefault()
     const nilai = Number(String(nominal).replace(/[^0-9]/g, ''))
     if (!tgl) { setGalat('Tanggal wajib diisi.'); return }
-    if (!nilai || nilai <= 0) { setGalat('Masukkan nominal lebih dari Rp0.'); return }
-    if (!ket.trim()) { setGalat('Keterangan transaksi wajib diisi (misal: Pembelian Makanan).'); return }
+    if (!nilai || nilai <= 0) { setGalat('Isi nominal lebih dari Rp0.'); return }
+    if (!ket.trim()) { setGalat('Isi keterangan transaksi, misalnya “Pembelian makanan”.'); return }
 
     onTambah({ tgl, tipe, kat, akun, ket: ket.trim(), nominal: nilai })
     toast('Transaksi disimpan', 'sukses', `${ket.trim()} · ${tipe === 'Masuk' ? '+' : '-'}${rp(nilai)}`)
@@ -107,7 +107,7 @@ export default function TambahTransaksiModal({ terbuka, onTutup, onTambah, defau
         </label>
 
         {kat === 'Tabungan' && (
-          <p className="pesan info"><Icon nama="info" ukuran={16} /><span>Kategori Tabungan masuk ke setoran dan menambah progres target tabungan akhir tahun.</span></p>
+          <p className="pesan info"><Icon nama="info" ukuran={16} /><span>Transaksi kategori Tabungan dihitung sebagai setoran dan menambah progres target tabungan.</span></p>
         )}
         {galat && <p className="pesan galat" role="alert"><Icon nama="waspada" ukuran={16} /><span>{galat}</span></p>}
       </form>

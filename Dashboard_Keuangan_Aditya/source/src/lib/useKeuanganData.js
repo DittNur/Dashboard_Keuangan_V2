@@ -175,7 +175,7 @@ export async function parseFileKeuangan(file) {
     const teks = await file.text()
     const obj = JSON.parse(teks)
     if (!Array.isArray(obj.tx)) {
-      throw new Error('Format JSON tidak valid: properti "tx" tidak ditemukan.')
+      throw new Error('File JSON tidak sesuai: daftar transaksi ("tx") tidak ditemukan.')
     }
     return {
       tx: obj.tx,
@@ -230,7 +230,7 @@ export async function parseFileKeuangan(file) {
 
   if (semuaTx.length === 0) {
     throw new Error(
-      'Tidak ada transaksi valid yang terbaca. Pastikan file memiliki header Tanggal, Tipe Transaksi (Masuk/Keluar), dan Nominal.'
+      'Tidak ada transaksi yang bisa dibaca. Pastikan file punya kolom Tanggal, Tipe Transaksi (Masuk/Keluar), dan Nominal.'
     )
   }
 

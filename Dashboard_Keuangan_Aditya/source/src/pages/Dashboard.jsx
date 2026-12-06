@@ -171,7 +171,7 @@ export default function Dashboard({ dataset, bukaImport, bukaTambah, onHapusManu
                     <td className="t-ket">
                       <span className="tx-ket">
                         {t.ket}
-                        {t.manual && <Lencana jenis="biru">baru</Lencana>}
+                        {t.manual && <Lencana jenis="biru">manual</Lencana>}
                         {t.simulasi && <Lencana jenis="abu">simulasi</Lencana>}
                       </span>
                     </td>

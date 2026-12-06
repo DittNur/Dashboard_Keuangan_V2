@@ -70,33 +70,33 @@ export default function Keputusan({ dataset }) {
     const opsi = [
       {
         id: 'konservatif',
-        nama: 'Alternatif A · Status Quo (Tanpa Perubahan)',
-        badge: 'Risiko Defisit Target',
+        nama: 'Opsi A · Tidak ada perubahan',
+        badge: 'Target berisiko meleset',
         jenisBadge: 'kuning',
         potongPct: 0,
         ekstraMasuk: 0,
-        fokus: 'Mempertahankan pola pengeluaran sesuai proyeksi model prediksi saat ini tanpa pemangkasan.',
-        aksiUtama: 'Biarkan pengeluaran berjalan sesuai tren historis dan pantau saldo harian.',
+        fokus: 'Pengeluaran dibiarkan sesuai perkiraan dari halaman Prediksi, tanpa penghematan.',
+        aksiUtama: 'Biarkan pengeluaran berjalan seperti biasa dan cek saldo tiap hari.',
       },
       {
         id: 'seimbang',
-        nama: 'Alternatif B · Optimal Seimbang (Rekomendasi)',
-        badge: 'Paling Realistis',
+        nama: 'Opsi B · Hemat seimbang (disarankan)',
+        badge: 'Paling realistis',
         jenisBadge: 'hijau',
         potongPct: 20,
         ekstraMasuk: 0,
-        fokus: 'Memangkas pos konsumtif (Jajan & Transport) sebesar 20% pada sisa hari Desember tanpa mengganggu kebutuhan pokok.',
-        aksiUtama: 'Terapkan batas belanja harian ketat di sisa Desember dan alihkan selisihnya ke tabungan.',
+        fokus: 'Pengeluaran di sisa Desember dikurangi 20% dari perkiraan, tanpa mengorbankan kebutuhan pokok.',
+        aksiUtama: 'Patuhi batas belanja harian di bawah, lalu simpan selisihnya sebagai tabungan.',
       },
       {
         id: 'akselerasi',
-        nama: 'Alternatif C · Akselerasi Target Akhir Tahun',
-        badge: 'Surplus Maksimal',
+        nama: 'Opsi C · Kejar target lebih cepat',
+        badge: 'Sisa uang terbanyak',
         jenisBadge: 'biru',
         potongPct: 30,
         ekstraMasuk: 150000,
-        fokus: 'Kombinasi efisiensi pengeluaran 30% + mencari tambahan pemasukan sampingan (jual item game / freelance) Rp150.000.',
-        aksiUtama: 'Kunci anggaran harian & targetkan 1–2 kali penjualan item/jasa sebelum 31 Desember 2026.',
+        fokus: 'Pengeluaran dikurangi 30% dan mencari tambahan pemasukan Rp150.000, misalnya dari jual item game atau freelance.',
+        aksiUtama: 'Patuhi batas belanja harian dan usahakan 1–2 kali jual item atau jasa sebelum 31 Desember 2026.',
       },
     ]
 
@@ -145,8 +145,8 @@ export default function Keputusan({ dataset }) {
     <>
       <KepalaHalaman
         judul="Keputusan keuangan"
-        sub={<>Gabungan <b>prediksi</b> ({modelTerbaik}), <b>optimasi</b>, dan <b>adaptif</b> untuk menentukan langkah terbaik sampai 31 Desember 2026.</>}
-        aksi={<Lencana jenis={aktif.jenisBadge}>Dipilih: {aktif.nama.split('·')[0].trim()}</Lencana>}
+        sub={<>Menggabungkan hasil <b>Prediksi</b> ({modelTerbaik}), <b>Optimasi</b>, dan <b>Adaptif</b> untuk menentukan langkah keuangan terbaik sampai 31 Desember 2026.</>}
+        aksi={<Lencana jenis={aktif.jenisBadge}>Pilihanmu: {aktif.nama.split('·')[0].trim()}</Lencana>}
       />
 
       <Strip kolom={4}>
@@ -155,37 +155,37 @@ export default function Keputusan({ dataset }) {
           ikon="dashboard"
           nilai={`${dataset.tx.length} transaksi`}
           warna={WARNA.biru}
-          catatan={`Sampai ${tgl(tglAkhirData)} · saldo ${rp(saldoTerakhir)}`}
+          catatan={`Data sampai ${tgl(tglAkhirData)}, saldo ${rp(saldoTerakhir)}`}
           kecil
         />
         <Angka
-          label="Prediksi pengeluaran Desember"
+          label="Perkiraan pengeluaran Desember"
           ikon="prediksi"
           nilai={rp(estimasiKeluarDesBaseline)}
           warna={WARNA.oranye}
-          catatan={`${modelTerbaik} (MAE ${rp(Math.min(ukES.mae, ukReg.mae))}/hr)`}
+          catatan={`Metode ${modelTerbaik}, rata-rata meleset ${rp(Math.min(ukES.mae, ukReg.mae))} per hari`}
           kecil
         />
         <Angka
-          label="Optimasi dan adaptif"
+          label="Tambahan uang dari opsi terpilih"
           ikon="optimasi"
           nilai={`+${rp(aktif.hematSisaDes + aktif.ekstraMasuk)}`}
           warna={WARNA.ungu}
-          catatan={`Batas belanja sisa Desember ${rp(aktif.batasHarianTotal)}/hari`}
+          catatan={`Batas belanja sisa Desember: ${rp(aktif.batasHarianTotal)} per hari`}
           kecil
         />
         <Angka
-          label="Hasil keputusan (31 Des)"
+          label="Perkiraan total dana 31 Des"
           ikon="tabungan"
           nilai={rp(aktif.potensiTabunganTotal)}
           warna={WARNA.hijau}
-          catatan={aktif.sisaGapTarget === 0 ? `Target ${rp(targetTabungan)} tercapai 100%` : `Kurang ${rp(aktif.sisaGapTarget)} dari target ${rp(targetTabungan)}`}
+          catatan={aktif.sisaGapTarget === 0 ? `Target ${rp(targetTabungan)} sudah tercapai` : `Kurang ${rp(aktif.sisaGapTarget)} dari target ${rp(targetTabungan)}`}
           kecil
         />
       </Strip>
 
-      <Kartu judul="Pilih strategi" sub="Pilih satu opsi untuk melihat batas belanja dan dampaknya ke target tabungan.">
-        <div className="opsi-grid" role="group" aria-label="Alternatif keputusan">
+      <Kartu judul="Pilih strategi" sub="Pilih satu opsi untuk melihat batas belanja harian dan pengaruhnya ke target tabungan.">
+        <div className="opsi-grid" role="group" aria-label="Pilihan strategi">
           {alternatif.map((alt) => {
             const terpilih = alt.id === aktif.id
             const [kode, ...judulAlt] = alt.nama.split('·')
@@ -200,9 +200,9 @@ export default function Keputusan({ dataset }) {
                   <p>{alt.fokus}</p>
                 </div>
                 <dl className="kv">
-                  <div><dt>Batas belanja sisa Des</dt><dd>{rp(alt.batasHarianTotal)}/hari</dd></div>
+                  <div><dt>Batas belanja per hari</dt><dd>{rp(alt.batasHarianTotal)}</dd></div>
                   <div><dt>Saldo 31 Des</dt><dd className={alt.saldoAkhirDes >= 0 ? 'pos' : 'neg'}>{rp(alt.saldoAkhirDes)}</dd></div>
-                  <div><dt>Pencapaian target</dt><dd className="ungu">{Math.round(alt.capaiTargetPct)}%</dd></div>
+                  <div><dt>Target tercapai</dt><dd className="ungu">{Math.round(alt.capaiTargetPct)}%</dd></div>
                 </dl>
               </button>
             )
@@ -214,7 +214,7 @@ export default function Keputusan({ dataset }) {
         <Kartu
           polos
           judul={`Rencana aksi: ${aktif.nama.split('·')[1]?.trim() || aktif.nama}`}
-          sub={`Batas pengeluaran untuk ${nSisa} hari tersisa di Desember 2026`}
+          sub={`Batas pengeluaran untuk ${nSisa} hari yang tersisa di Desember 2026`}
         >
           <div style={{ padding: '14px 22px 0' }}>
             <p className="langkah"><Icon nama="cek" ukuran={16} /><span><b>Langkah:</b> {aktif.aksiUtama}</span></p>
@@ -223,8 +223,8 @@ export default function Keputusan({ dataset }) {
             <table>
               <thead>
                 <tr>
-                  <th>Pos pengeluaran</th>
-                  <th className="n">Plafon sisa Des ({nSisa} hr)</th>
+                  <th>Kategori</th>
+                  <th className="n">Batas total ({nSisa} hari)</th>
                   <th className="n">Maks. per hari</th>
                 </tr>
               </thead>
@@ -239,7 +239,7 @@ export default function Keputusan({ dataset }) {
               </tbody>
               <tfoot>
                 <tr>
-                  <td>Total plafon</td>
+                  <td>Total batas</td>
                   <td className="n">{rp(sum(aktif.alokasiPos.map((p) => p.batasTotal)))}</td>
                   <td className="n">{rp(aktif.batasHarianTotal)}/hari</td>
                 </tr>
@@ -248,14 +248,14 @@ export default function Keputusan({ dataset }) {
           </div>
         </Kartu>
 
-        <Kartu judul="Pencapaian target tabungan" sub={`Tabungan tercatat ${rp(tabunganTercatat)} + proyeksi sisa kas akhir Desember`}>
+        <Kartu judul="Pencapaian target tabungan" sub={`Tabungan yang sudah ada (${rp(tabunganTercatat)}) ditambah sisa saldo akhir Desember`}>
           <div className="target" style={{ marginBottom: 18 }}>
             <Cincin persen={aktif.capaiTargetPct} warna={aktif.capaiTargetPct >= 100 ? WARNA.hijau : WARNA.ungu} ukuran={128} sub="dari target" />
             <dl className="kv">
               <div><dt>Target akhir tahun</dt><dd>{rp(targetTabungan)}</dd></div>
-              <div><dt>Sudah disetor</dt><dd className="ungu">{rp(tabunganTercatat)}</dd></div>
+              <div><dt>Sudah ditabung</dt><dd className="ungu">{rp(tabunganTercatat)}</dd></div>
               <div><dt>Kurang dari target</dt><dd>{rp(kekuranganTarget)}</dd></div>
-              <div><dt>Proyeksi dana 31 Des</dt><dd className="pos">{rp(aktif.potensiTabunganTotal)}</dd></div>
+              <div><dt>Perkiraan dana 31 Des</dt><dd className="pos">{rp(aktif.potensiTabunganTotal)}</dd></div>
             </dl>
           </div>
           <p className={`pesan ${aktif.sisaGapTarget === 0 ? 'sukses' : 'info'}`} style={{ marginBottom: 16 }}>
@@ -266,12 +266,12 @@ export default function Keputusan({ dataset }) {
             tinggi={220}
             kategori={alternatif.map((a) => a.nama.split('·')[0].trim())}
             seri={[
-              { nama: 'Proyeksi total dana', warna: WARNA.hijau, nilai: alternatif.map((a) => a.potensiTabunganTotal) },
+              { nama: 'Perkiraan total dana', warna: WARNA.hijau, nilai: alternatif.map((a) => a.potensiTabunganTotal) },
               { nama: `Target (${rp(targetTabungan)})`, warna: WARNA.ungu, nilai: alternatif.map(() => targetTabungan) },
             ]}
           />
           <Catatan>
-            Setiap alternatif menggabungkan proyeksi <b>{modelTerbaik}</b> dengan skenario hemat dan tambahan pemasukan, sehingga keputusannya terukur.
+            Setiap opsi dihitung dari perkiraan pengeluaran metode <b>{modelTerbaik}</b>, lalu dikurangi hemat dan ditambah pemasukan tambahan.
           </Catatan>
         </Kartu>
       </div>

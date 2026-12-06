@@ -106,7 +106,7 @@ export function LineChart({ x, seri, area = false, tinggi = 260, garisVertikal, 
           {garisVertikal != null && garisVertikal >= 0 && garisVertikal < n - 1 && (
             <g>
               <line x1={px(garisVertikal)} x2={px(garisVertikal)} y1={mt} y2={mt + ih} className="garis-batas" />
-              <text x={px(garisVertikal) + 6} y={mt + 10} className="teks-sumbu">proyeksi</text>
+              <text x={px(garisVertikal) + 6} y={mt + 10} className="teks-sumbu">perkiraan</text>
             </g>
           )}
           {area && seri.map((s, i) => segmen(s.nilai).map((pts, k) => (
