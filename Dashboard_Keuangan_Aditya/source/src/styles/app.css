@@ -335,7 +335,7 @@ tfoot td { font-weight: 700; background: var(--panel-2); border-top: 1px solid v
 .kartu.polos .gulir { margin-top: 12px; }
 .kartu.polos th:first-child, .kartu.polos td:first-child { padding-left: 22px; }
 .kartu.polos th:last-child, .kartu.polos td:last-child { padding-right: 22px; }
-.kartu.polos .catatan { margin: 0 22px 20px; }
+.kartu.polos .catatan { margin: 16px 22px 20px; }
 .tx-ket { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 550; }
 .nominal { font-weight: 650; }
 .nominal.masuk { color: var(--masuk); }
@@ -504,7 +504,7 @@ select.input { padding-right: 30px; background-image: linear-gradient(45deg, tra
   .donat { justify-content: center; }
   .kartu.polos th:first-child, .kartu.polos td:first-child { padding-left: 16px; }
   .kartu.polos th:last-child, .kartu.polos td:last-child { padding-right: 16px; }
-  .kartu.polos .catatan { margin: 0 16px 16px; }
+  .kartu.polos .catatan { margin: 14px 16px 16px; }
   .tabel-kepala-info { padding: 0 16px; }
 
   /* Tabel transaksi menjadi daftar ringkas */
