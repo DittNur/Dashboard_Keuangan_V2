@@ -145,7 +145,7 @@ export default function Keputusan({ dataset }) {
     <>
       <KepalaHalaman
         judul="Keputusan keuangan"
-        sub={<>Menggabungkan hasil <b>Prediksi</b> ({modelTerbaik}), <b>Optimasi</b>, dan <b>Adaptif</b> untuk menentukan langkah keuangan terbaik sampai 31 Desember 2026.</>}
+        sub={<>Menggabungkan hasil <b>Prediksi</b> ({modelTerbaik}), <b>Optimasi</b>, dan <b>Adaptability</b> untuk menentukan langkah keuangan terbaik sampai 31 Desember 2026.</>}
         aksi={<Lencana jenis={aktif.jenisBadge}>Pilihanmu: {aktif.nama.split('·')[0].trim()}</Lencana>}
       />
 

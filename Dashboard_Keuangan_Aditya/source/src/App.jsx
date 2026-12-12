@@ -14,7 +14,7 @@ const HALAMAN = [
   { id: 'dashboard', nama: 'Dashboard', ikon: 'dashboard', komponen: Dashboard },
   { id: 'prediksi', nama: 'Prediksi', ikon: 'prediksi', komponen: Prediksi },
   { id: 'optimasi', nama: 'Optimasi', ikon: 'optimasi', komponen: Optimasi },
-  { id: 'adaptif', nama: 'Adaptif', ikon: 'adaptif', komponen: Adaptif },
+  { id: 'adaptif', nama: 'Adaptability', ikon: 'adaptif', komponen: Adaptif },
   { id: 'keputusan', nama: 'Keputusan', ikon: 'tabungan', komponen: Keputusan },
 ]
 const dariHash = () => (HALAMAN.find((h) => h.id === location.hash.slice(1)) || HALAMAN[0]).id
