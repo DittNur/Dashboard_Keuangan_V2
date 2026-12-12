@@ -1,9 +1,11 @@
+import { SpanduPeringatan } from '../components/Peringatan'
 import { useMemo, useState } from 'react'
 import { buatHarian } from '../lib/models'
 import { rp, tgl, sum } from '../lib/format'
 import { Kartu, KepalaHalaman, PilihBulan, Lencana, Segmen, Kosong } from '../components/Ui'
 import { LineChart, Donat, Cincin, Spark, WARNA } from '../components/Charts'
 import Icon from '../components/Icon'
+import AnalisisPola from '../components/AnalisisPola'
 
 const kumulatif = (a) => { let s = 0; return a.map((v) => (s += v)) }
 
@@ -58,6 +60,8 @@ export default function Dashboard({ dataset, bukaImport, bukaTambah, onHapusManu
         sub={<>{rentangTeks} · Sumber: <b>{dataset.sumber}</b></>}
         aksi={<PilihBulan value={bulan} onChange={setBulan} termasukDesember />}
       />
+
+      <SpanduPeringatan dataset={dataset} />
 
       <section className="hero" aria-label="Ringkasan saldo">
         <div className="hero-saldo">
@@ -122,6 +126,8 @@ export default function Dashboard({ dataset, bukaImport, bukaTambah, onHapusManu
           </Kartu>
         </div>
       </div>
+
+      <AnalisisPola dataset={dataset} />
 
       <Kartu polos>
         <div className="dua-kolom">

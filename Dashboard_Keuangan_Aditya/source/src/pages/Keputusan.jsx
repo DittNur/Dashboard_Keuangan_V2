@@ -5,6 +5,7 @@ import { useLokal } from '../lib/useLokal'
 import { Kartu, Angka, Strip, KepalaHalaman, Lencana, Catatan } from '../components/Ui'
 import Icon from '../components/Icon'
 import { BarChart, Cincin, WARNA } from '../components/Charts'
+import EvaluasiPemasukanTurun from '../components/EvaluasiPemasukanTurun'
 
 const POS_KELUAR = [
   { k: 'Jajan/Makanan', ket: 'Kopi, makan di luar, camilan' },
@@ -209,6 +210,18 @@ export default function Keputusan({ dataset }) {
           })}
         </div>
       </Kartu>
+
+      <EvaluasiPemasukanTurun
+        rataMasuk={rataMasuk}
+        nSisa={nSisa}
+        saldoTerakhir={saldoTerakhir}
+        prediksiSisaKeluar={prediksiSisaKeluar}
+        tabunganTercatat={tabunganTercatat}
+        targetTabungan={targetTabungan}
+        proporsiKategori={proporsiKategori}
+        modelTerbaik={modelTerbaik}
+        opsi={alternatif}
+      />
 
       <div className="grid g-7-5">
         <Kartu

@@ -4,6 +4,7 @@ import { rp, sum, tgl } from '../lib/format'
 import { useLokal } from '../lib/useLokal'
 import { Kartu, Angka, Strip, KepalaHalaman, Lencana, Catatan, Slider } from '../components/Ui'
 import { LineChart, BarChart, Donat, WARNA } from '../components/Charts'
+import { KartuPeringatan, CaraKerjaAdaptif } from '../components/Peringatan'
 
 const SKENARIO = [
   {
@@ -155,6 +156,10 @@ export default function Adaptif({ dataset }) {
         sub={<>Dihitung dari data sampai <b>{tgl(tglAkhirData)}</b>. Ubah pengaturan di bawah, lalu lihat saldo akhir Desember berubah langsung.</>}
         aksi={<Lencana jenis={statusKondisi.jenis}>{statusKondisi.teks}</Lencana>}
       />
+
+      <KartuPeringatan dataset={dataset} />
+
+      <CaraKerjaAdaptif />
 
       <Strip>
         <Angka
